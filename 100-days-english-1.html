@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Days English — Rasel Rana</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg: #07070c;
+  --surface: #0d0d16;
+  --card: #111118;
+  --card2: #161620;
+  --border: #1c1c2e;
+  --border2: #252538;
+  --accent: #c8ff00;
+  --accent-dim: rgba(200,255,0,0.1);
+  --orange: #ff6b35;
+  --blue: #4fc3f7;
+  --purple: #b388ff;
+  --green: #69ff47;
+  --pink: #ff4081;
+  --text: #eeeef5;
+  --text2: #9898b8;
+  --muted: #44445a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SCAN LINE */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events:none;
+  z-index:9999;
+}
+
+/* ── LAYOUT ── */
+.app { display:flex; min-height:100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--text2);
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--card2); color: var(--text); }
+.nav-item.active { background: var(--accent-dim); color: var(--accent); border-color: rgba(200,255,0,0.2); }
+.nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.streak-badge {
+  background: rgba(255,107,53,0.12);
+  border: 1px solid rgba(255,107,53,0.3);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+.streak-fire { font-size: 28px; line-height: 1; margin-bottom: 4px; }
+.streak-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--orange); line-height:1; }
+.streak-label { font-size: 9px; letter-spacing: 2px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+/* MAIN */
+.main {
+  margin-left: 220px;
+  flex: 1;
+  padding: 28px 28px 60px;
+  max-width: calc(100vw - 220px);
+}
+
+/* ── TODAY CARD ── */
+.today-hero {
+  background: linear-gradient(135deg, #0d1a00 0%, #0a0a16 50%, #0d0010 100%);
+  border: 1px solid rgba(200,255,0,0.2);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.today-hero::before {
+  content:'';
+  position:absolute;
+  top:-60px; right:-60px;
+  width:200px; height:200px;
+  background: radial-gradient(circle, rgba(200,255,0,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.today-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.today-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-transform: uppercase;
+  background: rgba(200,255,0,0.08);
+  border: 1px solid rgba(200,255,0,0.2);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.today-phase-badge {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.today-daynum {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 10vw, 100px);
+  line-height: 0.85;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.today-title {
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.today-tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.today-task {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.today-task:hover { background: rgba(255,255,255,0.07); border-color: var(--border2); }
+.today-task.done { background: rgba(200,255,0,0.06); border-color: rgba(200,255,0,0.25); }
+
+.task-check {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 12px;
+}
+.today-task.done .task-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.task-icon { font-size: 18px; flex-shrink:0; margin-top:1px; }
+.task-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.today-task.done .task-text { color: var(--text); }
+
+.complete-all-btn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.complete-all-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,255,0,0.3); }
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-lbl {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── PROGRESS ── */
+.progress-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.progress-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 1px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.progress-pct {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--accent);
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, #ffaa00 60%, var(--orange) 100%);
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+.phase-markers {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.phase-marker {
+  font-size: 9px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── DAY GRID ── */
+.grid-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.grid-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+.btn-reset {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-reset:hover { border-color: var(--pink); color: var(--pink); }
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  user-select: none;
+}
+.day-cell:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.15); z-index: 2; }
+.day-cell.completed { background: rgba(200,255,0,0.12); border-color: rgba(200,255,0,0.4); color: var(--accent); }
+.day-cell.completed::after { content:'✓'; position:absolute; font-size:11px; font-weight:700; }
+.day-cell.completed span { opacity:0; }
+.day-cell.active-day { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 10px rgba(255,107,53,0.3); }
+.day-cell.active-day::before { content:'▶'; position:absolute; top:-10px; font-size:8px; color:var(--orange); }
+
+/* phase color bands in grid */
+.day-cell[data-phase="1"].completed { background: rgba(200,255,0,0.12); border-color: rgba(200,255,0,0.4); }
+.day-cell[data-phase="2"].completed { background: rgba(255,107,53,0.12); border-color: rgba(255,107,53,0.4); color: var(--orange); }
+.day-cell[data-phase="3"].completed { background: rgba(79,195,247,0.12); border-color: rgba(79,195,247,0.4); color: var(--blue); }
+.day-cell[data-phase="4"].completed { background: rgba(105,255,71,0.12); border-color: rgba(105,255,71,0.4); color: var(--green); }
+
+/* ── DAY PICKER ── */
+.day-picker-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.picker-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.picker-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.picker-btn {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.picker-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.picker-daynum {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--text);
+  min-width: 60px;
+  text-align: center;
+}
+
+.viewed-day-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.vd-day { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; margin-bottom: 4px; }
+.vd-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+.vd-tasks { display: flex; flex-direction: column; gap: 8px; }
+.vd-task {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+}
+.vd-icon { font-size: 16px; flex-shrink:0; }
+
+/* ── PHASES OVERVIEW ── */
+.phases-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.phase-ov {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.phase-ov::before {
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+}
+.ph1::before{background:linear-gradient(90deg,#c8ff00,#ffaa00);}
+.ph2::before{background:linear-gradient(90deg,#ff6b35,#ff4081);}
+.ph3::before{background:linear-gradient(90deg,#4fc3f7,#b388ff);}
+.ph4::before{background:linear-gradient(90deg,#69ff47,#4fc3f7);}
+
+.phase-ov-num { font-size: 10px; letter-spacing: 3px; color: var(--muted); font-family:'JetBrains Mono',monospace; margin-bottom:6px; }
+.phase-ov-title { font-family:'Bebas Neue',sans-serif; font-size:26px; margin-bottom:4px; }
+.ph1 .phase-ov-title{color:#c8ff00;} .ph2 .phase-ov-title{color:#ff6b35;}
+.ph3 .phase-ov-title{color:#4fc3f7;} .ph4 .phase-ov-title{color:#69ff47;}
+.phase-ov-range { font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; margin-bottom:12px; }
+
+.phase-ov-bar { height:4px; background:var(--border); border-radius:2px; overflow:hidden; }
+.phase-ov-fill { height:100%; border-radius:2px; transition: width 0.8s; }
+.ph1 .phase-ov-fill{background:#c8ff00;} .ph2 .phase-ov-fill{background:#ff6b35;}
+.ph3 .phase-ov-fill{background:#4fc3f7;} .ph4 .phase-ov-fill{background:#69ff47;}
+.phase-ov-pct { font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; margin-top:6px; }
+
+/* ── ROUTINE ── */
+.routine-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.routine-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+.r-time { font-family:'Bebas Neue',sans-serif; font-size:26px; margin-bottom:2px; }
+.r-morning{color:#ffd700;} .r-afternoon{color:#ff6b35;} .r-evening{color:#b388ff;} .r-night{color:#4fc3f7;}
+.r-mins { font-size:10px; letter-spacing:1px; color:var(--muted); font-family:'JetBrains Mono',monospace; margin-bottom:10px; }
+.r-item { display:flex; gap:8px; align-items:flex-start; font-size:12px; color:var(--text2); margin-bottom:6px; line-height:1.4; }
+
+/* ── QUOTE ── */
+.quote-banner {
+  background: linear-gradient(135deg, rgba(200,255,0,0.05), rgba(255,107,53,0.05));
+  border: 1px solid rgba(200,255,0,0.15);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.quote-txt {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(18px,4vw,30px);
+  letter-spacing:2px;
+  color:var(--accent);
+  line-height:1.2;
+  margin-bottom:8px;
+}
+.quote-author { font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+
+/* ── START DATE INPUT ── */
+.start-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.start-label { font-size:13px; color:var(--text2); font-family:'JetBrains Mono',monospace; font-size:12px; }
+.start-input {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  padding: 8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:border-color 0.2s;
+}
+.start-input:focus { outline:none; border-color:var(--accent); }
+.start-btn {
+  background:var(--accent);
+  color:#000;
+  border:none;
+  padding:8px 16px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.start-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(200,255,0,0.3);}
+.start-info { font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+
+/* MOBILE HAMBURGER */
+.hamburger {
+  display:none;
+  position:fixed;
+  top:16px; left:16px;
+  z-index:200;
+  background:var(--card);
+  border:1px solid var(--border2);
+  color:var(--text);
+  width:36px;height:36px;
+  border-radius:8px;
+  align-items:center;justify-content:center;
+  cursor:pointer;font-size:18px;
+}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;padding:16px;padding-top:60px;max-width:100vw;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .phases-grid{grid-template-columns:1fr;}
+  .routine-row{grid-template-columns:repeat(2,1fr);}
+  .hamburger{display:flex;}
+  .today-tasks-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+<div class="app">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="logo">100 DAYS</div>
+  <div class="logo-sub">// ENGLISH · RASEL RANA</div>
+
+  <a class="nav-item active" onclick="showSection('today')" href="#">
+    <span class="nav-icon">⚡</span> Today's Task
+  </a>
+  <a class="nav-item" onclick="showSection('browse')" href="#">
+    <span class="nav-icon">📅</span> Browse Days
+  </a>
+  <a class="nav-item" onclick="showSection('grid')" href="#">
+    <span class="nav-icon">🗂️</span> All 100 Days
+  </a>
+  <a class="nav-item" onclick="showSection('phases')" href="#">
+    <span class="nav-icon">🗺️</span> Phases
+  </a>
+  <a class="nav-item" onclick="showSection('routine')" href="#">
+    <span class="nav-icon">⏰</span> Daily Routine
+  </a>
+
+  <div class="sidebar-bottom">
+    <div class="streak-badge">
+      <div class="streak-fire">🔥</div>
+      <div class="streak-num" id="sideStreak">0</div>
+      <div class="streak-label">DAY STREAK</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- START DATE -->
+  <div class="start-section">
+    <span class="start-label">🗓️ START DATE:</span>
+    <input type="date" class="start-input" id="startDate" onchange="setStartDate()">
+    <span class="start-info" id="startInfo">Challenge শুরুর তারিখ দাও → auto day number calculate হবে!</span>
+  </div>
+
+  <!-- ═══ TODAY SECTION ═══ -->
+  <div id="section-today">
+    <div class="today-hero">
+      <div class="today-top">
+        <span class="today-tag">⚡ TODAY'S MISSION</span>
+        <span class="today-phase-badge" id="todayPhaseBadge" style="background:rgba(200,255,0,0.1);border:1px solid rgba(200,255,0,0.25);color:#c8ff00;">Phase 1 · Foundation</span>
+      </div>
+      <div class="today-daynum" id="todayDayNum">DAY 1</div>
+      <div class="today-title" id="todayTitle">Read 1 simple English article. Write 5 sentences about your day.</div>
+      <div class="today-tasks-grid" id="todayTasksGrid"></div>
+      <button class="complete-all-btn" onclick="completeToday()">✓ Mark Day Complete</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="statDone" style="color:var(--accent)">0</div>
+        <div class="stat-lbl">Days Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statStreak" style="color:var(--orange)">0</div>
+        <div class="stat-lbl">🔥 Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statLeft" style="color:var(--blue)">100</div>
+        <div class="stat-lbl">Remaining</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statPct" style="color:var(--purple)">0%</div>
+        <div class="stat-lbl">Complete</div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <span class="progress-title">OVERALL PROGRESS</span>
+        <span class="progress-pct" id="mainPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="mainFill"></div>
+      </div>
+      <div class="phase-markers">
+        <span class="phase-marker">Day 1</span>
+        <span class="phase-marker">25</span>
+        <span class="phase-marker">50</span>
+        <span class="phase-marker">75</span>
+        <span class="phase-marker">100</span>
+      </div>
+    </div>
+
+    <div class="quote-banner">
+      <div class="quote-txt">"EVEN THOUGH ENGLISH IS DIFFICULT,<br>I WON'T GIVE UP"</div>
+      <div class="quote-author">— Rasel Rana · Day 1 Promise 🔥</div>
+    </div>
+  </div>
+
+  <!-- ═══ BROWSE DAYS SECTION ═══ -->
+  <div id="section-browse" style="display:none">
+    <div class="day-picker-section">
+      <div class="picker-header">
+        <span class="picker-title">BROWSE ANY DAY</span>
+        <div class="picker-nav">
+          <button class="picker-btn" onclick="changeViewDay(-1)">‹</button>
+          <span class="picker-daynum" id="viewDayNum">Day 1</span>
+          <button class="picker-btn" onclick="changeViewDay(1)">›</button>
+        </div>
+      </div>
+      <div class="viewed-day-card" id="viewedDayCard"></div>
+    </div>
+  </div>
+
+  <!-- ═══ GRID SECTION ═══ -->
+  <div id="section-grid" style="display:none">
+    <div class="grid-card">
+      <div class="grid-header">
+        <span class="grid-title">ALL 100 DAYS</span>
+        <button class="btn-reset" onclick="resetAll()">↺ Reset</button>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </div>
+  </div>
+
+  <!-- ═══ PHASES SECTION ═══ -->
+  <div id="section-phases" style="display:none">
+    <div class="phases-grid" id="phasesGrid"></div>
+  </div>
+
+  <!-- ═══ ROUTINE SECTION ═══ -->
+  <div id="section-routine" style="display:none">
+    <div class="routine-row">
+      <div class="routine-card">
+        <div class="r-time r-morning">Morning</div>
+        <div class="r-mins">10 MIN</div>
+        <div class="r-item">📖 ৫টা নতুন word শেখো</div>
+        <div class="r-item">✍️ প্রতিটা word দিয়ে sentence বানাও</div>
+        <div class="r-item">🔁 আগের দিনের words revise করো</div>
+      </div>
+      <div class="routine-card">
+        <div class="r-time r-afternoon">Afternoon</div>
+        <div class="r-mins">15 MIN</div>
+        <div class="r-item">📰 একটা article পড়ো</div>
+        <div class="r-item">🔊 Read aloud করো</div>
+        <div class="r-item">📝 ৩টা key sentence লেখো</div>
+      </div>
+      <div class="routine-card">
+        <div class="r-time r-evening">Evening</div>
+        <div class="r-mins">10 MIN</div>
+        <div class="r-item">🗣️ ১–৫ মিনিট কথা বলো</div>
+        <div class="r-item">🎧 Podcast/YouTube শোনো</div>
+        <div class="r-item">📱 Voice record করো</div>
+      </div>
+      <div class="routine-card">
+        <div class="r-time r-night">Night</div>
+        <div class="r-mins">10 MIN</div>
+        <div class="r-item">💬 Claude এর সাথে practice</div>
+        <div class="r-item">📝 আজকের দিন English এ লেখো</div>
+        <div class="r-item">✅ Day mark করো</div>
+      </div>
+    </div>
+    <div class="quote-banner">
+      <div class="quote-txt">45 MIN/DAY × 100 DAYS = FLUENT ENGLISH 🔥</div>
+      <div class="quote-author">// consistency beats intensity</div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ════════════════════════════════════
+// ALL 100 DAYS DATA
+// ════════════════════════════════════
+const DAYS = [
+{d:1,title:"Simple article পড়ো, নিজের দিন লেখো",phase:1,tasks:[
+  {icon:"📖",text:"BBC Learning English থেকে ১টা simple article পড়ো"},
+  {icon:"✍️",text:"তোমার দিন সম্পর্কে ৫টা English sentence লেখো"},
+  {icon:"🪞",text:"আয়নার সামনে নিজেকে introduce করো"},
+  {icon:"📝",text:"৫টা নতুন word শেখো এবং sentence বানাও"}
+]},
+{d:2,title:"5 new words + voice recording",phase:1,tasks:[
+  {icon:"📚",text:"৫টা নতুন word শেখো: build, create, deploy, debug, review"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে ১টা করে sentence বানাও"},
+  {icon:"🎙️",text:"নিজের introduction record করো এবং শোনো"},
+  {icon:"🔊",text:"১টা paragraph read aloud করো"}
+]},
+{d:3,title:"Read aloud practice + article",phase:1,tasks:[
+  {icon:"📰",text:"BBC Learning English এর ১টা article পড়ো"},
+  {icon:"🔊",text:"৫ মিনিট read aloud করো — pronunciation focus"},
+  {icon:"🎙️",text:"নিজের voice record করো এবং শোনো"},
+  {icon:"✍️",text:"আজকের দিন English এ ৫ sentence লেখো"}
+]},
+{d:4,title:"Self introduction practice",phase:1,tasks:[
+  {icon:"🪞",text:"আয়নার সামনে ২ মিনিট নিজেকে introduce করো"},
+  {icon:"📝",text:"৫টা নতুন word: skill, career, developer, project, goal"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে sentence বানাও"},
+  {icon:"🎙️",text:"Introduction record করো"}
+]},
+{d:5,title:"Dev.to beginner article + summary",phase:1,tasks:[
+  {icon:"💻",text:"Dev.to থেকে ১টা beginner English article পড়ো"},
+  {icon:"✍️",text:"৩টা জিনিস লেখো যা বুঝেছো"},
+  {icon:"📝",text:"৫টা নতুন word from the article শেখো"},
+  {icon:"🔊",text:"Article এর একটা paragraph read aloud করো"}
+]},
+{d:6,title:"5 words + short paragraph",phase:1,tasks:[
+  {icon:"📚",text:"৫টা নতুন word: although, therefore, furthermore, however, since"},
+  {icon:"✍️",text:"সব word use করে ১টা short paragraph লেখো"},
+  {icon:"🔊",text:"Paragraph টা read aloud করো"},
+  {icon:"🎙️",text:"Record করো এবং mistake খোঁজো"}
+]},
+{d:7,title:"Week 1 Review — আজকের দিন লেখো",phase:1,tasks:[
+  {icon:"📝",text:"এই সপ্তাহে কী শিখেছো English এ লেখো (৫ sentence)"},
+  {icon:"🔄",text:"১-৬ দিনের সব words revise করো"},
+  {icon:"🗣️",text:"১ মিনিট কথা বলো: 'My first week of English challenge'"},
+  {icon:"🎙️",text:"Record করো — Week 1 memory হিসেবে রেখো!"}
+]},
+{d:8,title:"BBC article + new words",phase:1,tasks:[
+  {icon:"📰",text:"BBC Learning English এ নতুন article পড়ো"},
+  {icon:"📝",text:"Article থেকে ৫টা নতুন word বের করো"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Article read aloud করো"}
+]},
+{d:9,title:"'What do you do?' — 5 sentence practice",phase:1,tasks:[
+  {icon:"🗣️",text:"'What do you do?' — ৫টা sentence এ উত্তর দাও"},
+  {icon:"📝",text:"৫টা নতুন word: experience, passionate, focused, dedicated, eager"},
+  {icon:"🎙️",text:"উত্তর record করো এবং শোনো"},
+  {icon:"✍️",text:"আজকের দিন ৫ sentence এ লেখো"}
+]},
+{d:10,title:"5 words — write a short story",phase:1,tasks:[
+  {icon:"📚",text:"৫টা নতুন word: challenge, improve, practice, consistent, progress"},
+  {icon:"✍️",text:"সব ৫টা word use করে ৫-৭ sentence এর একটা story লেখো"},
+  {icon:"🔊",text:"Story টা read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:11,title:"10 min read aloud — pronunciation focus",phase:1,tasks:[
+  {icon:"🔊",text:"যেকোনো English text ১০ মিনিট read aloud করো"},
+  {icon:"🎙️",text:"Record করো — আগের recording এর সাথে compare করো"},
+  {icon:"📝",text:"৫টা নতুন word শেখো"},
+  {icon:"✍️",text:"আজকের দিন লেখো"}
+]},
+{d:12,title:"Describe daily routine in English",phase:1,tasks:[
+  {icon:"🗣️",text:"তোমার daily routine English এ বলো (I wake up at... I code...)"},
+  {icon:"✍️",text:"Routine টা ১০ sentence এ লেখো"},
+  {icon:"📝",text:"৫টা নতুন word: routine, schedule, productive, efficient, organize"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:13,title:"Developer vocabulary — 5 new words",phase:1,tasks:[
+  {icon:"💻",text:"৫টা developer word: authenticate, middleware, endpoint, deploy, fetch"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে ১টা technical sentence বানাও"},
+  {icon:"📰",text:"১টা simple tech article পড়ো"},
+  {icon:"🔊",text:"Article read aloud করো"}
+]},
+{d:14,title:"Week 2 Review — biggest mistake",phase:1,tasks:[
+  {icon:"📝",text:"এই সপ্তাহে সবচেয়ে বড় English mistake কী ছিল? লেখো"},
+  {icon:"🔄",text:"Week 2 এর সব words revise করো"},
+  {icon:"🗣️",text:"২ মিনিট কথা বলো: 'What I learned this week'"},
+  {icon:"🎙️",text:"Record করো — Week 2 memory!"}
+]},
+{d:15,title:"Tech article — CSS Tricks or MDN",phase:1,tasks:[
+  {icon:"💻",text:"CSS Tricks বা MDN থেকে ১টা beginner article পড়ো"},
+  {icon:"📝",text:"Article থেকে ১০টা নতুন word বের করো"},
+  {icon:"✍️",text:"৫টা word দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Article এর একটা section read aloud করো"}
+]},
+{d:16,title:"Talk about your skills — 2 min record",phase:1,tasks:[
+  {icon:"🗣️",text:"তোমার skills নিয়ে ২ মিনিট কথা বলো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: proficient, familiar, experienced, capable, knowledgeable"},
+  {icon:"✍️",text:"তোমার skills সম্পর্কে ৫ sentence লেখো"}
+]},
+{d:17,title:"Adjectives — 5 new words",phase:1,tasks:[
+  {icon:"📚",text:"৫টা adjective: fast, efficient, clean, simple, powerful"},
+  {icon:"✍️",text:"প্রতিটা adjective দিয়ে sentence বানাও"},
+  {icon:"🗣️",text:"৫টা sentence read aloud করো"},
+  {icon:"✍️",text:"আজকের দিন লেখো"}
+]},
+{d:18,title:"Read aloud — slow then fast",phase:1,tasks:[
+  {icon:"🔊",text:"১টা paragraph ৩ বার পড়ো: slow → normal → fast"},
+  {icon:"🎙️",text:"সব ৩ বার record করো — progress দেখো!"},
+  {icon:"📝",text:"৫টা নতুন word শেখো"},
+  {icon:"✍️",text:"আজকের দিন লেখো"}
+]},
+{d:19,title:"Grammar words practice — since, for, although",phase:1,tasks:[
+  {icon:"✍️",text:"since, for, although, because, therefore দিয়ে ৫টা sentence লেখো"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"📰",text:"১টা article পড়ো"}
+]},
+{d:20,title:"Dream job — 1 minute speech",phase:1,tasks:[
+  {icon:"🗣️",text:"তোমার dream job সম্পর্কে ১ মিনিট কথা বলো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: aspire, achieve, remote, opportunity, growth"},
+  {icon:"✍️",text:"Dream job সম্পর্কে ৫ sentence লেখো"}
+]},
+{d:21,title:"Week 3 Review — record yourself",phase:1,tasks:[
+  {icon:"🎙️",text:"Record করো: 'What I have learned in 3 weeks'"},
+  {icon:"🔄",text:"Week 3 এর সব words revise করো"},
+  {icon:"📝",text:"তোমার English journey ১০ sentence এ লেখো"},
+  {icon:"🔊",text:"লেখাটা read aloud করো"}
+]},
+{d:22,title:"Developer verbs — build, deploy, debug",phase:1,tasks:[
+  {icon:"💻",text:"৫টা dev verb: build, deploy, debug, implement, optimize"},
+  {icon:"✍️",text:"প্রতিটা verb দিয়ে technical sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:23,title:"Read article — summarize in 3 sentences",phase:1,tasks:[
+  {icon:"📰",text:"১টা English article পড়ো"},
+  {icon:"✍️",text:"Article টা ৩টা sentence এ summarize করো"},
+  {icon:"🗣️",text:"Summary টা বলো এবং record করো"},
+  {icon:"📝",text:"৫টা নতুন word from the article"}
+]},
+{d:24,title:"'Tell me about yourself' — 2 min",phase:1,tasks:[
+  {icon:"🗣️",text:"'Tell me about yourself' — ২ মিনিট practice করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"Answer টা লিখে রাখো এবং improve করো"},
+  {icon:"🔊",text:"Read aloud করো"}
+]},
+{d:25,title:"Phase 1 Final — Professional intro paragraph",phase:1,tasks:[
+  {icon:"✍️",text:"নিজের professional intro paragraph লেখো (৮-১০ sentence)"},
+  {icon:"🗣️",text:"Paragraph টা মুখে বলো — ৩ মিনিট"},
+  {icon:"🎙️",text:"Record করো — Phase 1 এর final memory!"},
+  {icon:"🎉",text:"Day 1 এর recording এর সাথে compare করো — growth দেখো!"}
+]},
+{d:26,title:"Dev.to medium article + 5 new words",phase:2,tasks:[
+  {icon:"💻",text:"Dev.to থেকে medium-level ১টা article পড়ো"},
+  {icon:"📝",text:"Article থেকে ৫টা নতুন word বের করো"},
+  {icon:"✍️",text:"শেখা word দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"১টা paragraph read aloud করো"}
+]},
+{d:27,title:"'Why developer?' — 1 min speaking",phase:2,tasks:[
+  {icon:"🗣️",text:"'Why do you want to be a developer?' — ১ মিনিট বলো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: passion, logic, problem-solving, create, impact"},
+  {icon:"✍️",text:"উত্তর টা লিখে improve করো"}
+]},
+{d:28,title:"Connectors — furthermore, however, despite",phase:2,tasks:[
+  {icon:"📚",text:"৫টা connector: furthermore, however, moreover, despite, as a result"},
+  {icon:"✍️",text:"প্রতিটা connector দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"📰",text:"১টা article পড়ো এবং connector গুলো খোঁজো"}
+]},
+{d:29,title:"Read aloud — natural rhythm practice",phase:2,tasks:[
+  {icon:"🔊",text:"১০ মিনিট read aloud করো — rhythm focus করো, pronunciation না"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা নতুন word শেখো"},
+  {icon:"✍️",text:"আজকের দিন লেখো"}
+]},
+{d:30,title:"English YouTube + write 3 learnings",phase:2,tasks:[
+  {icon:"📺",text:"Fireship বা Traversy Media এর ১টা video দেখো subtitles সহ"},
+  {icon:"✍️",text:"৩টা জিনিস লেখো যা শিখেছো"},
+  {icon:"🗣️",text:"Video সম্পর্কে ১ মিনিট কথা বলো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:31,title:"'What is Next.js?' — 1 min explanation",phase:2,tasks:[
+  {icon:"💻",text:"'What is Next.js and why do you use it?' — ১ মিনিট explain করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: framework, server-side, performance, routing, full-stack"},
+  {icon:"✍️",text:"Explanation টা লিখে রাখো"}
+]},
+{d:32,title:"Professional nouns — deadline, feature, client",phase:2,tasks:[
+  {icon:"📚",text:"৫টা noun: deadline, requirement, feature, client, feedback"},
+  {icon:"✍️",text:"প্রতিটা noun দিয়ে professional sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:33,title:"Article + write opinion in English",phase:2,tasks:[
+  {icon:"📰",text:"১টা English blog post পড়ো"},
+  {icon:"✍️",text:"৩-৫ sentence এ তোমার opinion লেখো"},
+  {icon:"🗣️",text:"Opinion টা বলো এবং record করো"},
+  {icon:"📝",text:"৫টা নতুন word from the article"}
+]},
+{d:34,title:"'Biggest weakness?' — 1 min smart answer",phase:2,tasks:[
+  {icon:"🗣️",text:"'What is your biggest weakness?' — ১ মিনিট smart answer দাও"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: improve, overcome, working on, developing, learning"},
+  {icon:"✍️",text:"Answer টা লিখে রাখো"}
+]},
+{d:35,title:"Week 5 Review",phase:2,tasks:[
+  {icon:"📝",text:"এই সপ্তাহের English progress লেখো"},
+  {icon:"🔄",text:"সব নতুন words revise করো"},
+  {icon:"🗣️",text:"'My English journey so far' — ২ মিনিট বলো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:36,title:"JavaScript article — 5 sentence summary",phase:2,tasks:[
+  {icon:"💻",text:"JavaScript সম্পর্কে ১টা English blog post পড়ো"},
+  {icon:"✍️",text:"৫ sentence এ summarize করো"},
+  {icon:"🗣️",text:"Summary টা বলো এবং record করো"},
+  {icon:"📝",text:"Article থেকে ১০টা নতুন word"}
+]},
+{d:37,title:"'Describe a project' — 1 min",phase:2,tasks:[
+  {icon:"🗣️",text:"তোমার একটা project describe করো — ১ মিনিট"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: feature, implement, user, database, API"},
+  {icon:"✍️",text:"Project description লিখে রাখো"}
+]},
+{d:38,title:"Phrases — as a result, due to, for instance",phase:2,tasks:[
+  {icon:"📚",text:"৫টা phrase: as a result, due to, in addition, on the other hand, for instance"},
+  {icon:"✍️",text:"প্রতিটা phrase দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"📰",text:"১টা article পড়ো এবং phrase গুলো খোঁজো"}
+]},
+{d:39,title:"Developer Tea podcast — write what you understood",phase:2,tasks:[
+  {icon:"🎧",text:"Developer Tea podcast এর ১টা episode শোনো"},
+  {icon:"✍️",text:"যা বুঝেছো তা লেখো (৫ sentence)"},
+  {icon:"🗣️",text:"Episode সম্পর্কে ১ মিনিট কথা বলো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:40,title:"'5 years from now?' — 2 min",phase:2,tasks:[
+  {icon:"🗣️",text:"'Where do you see yourself in 5 years?' — ২ মিনিট answer দাও"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: senior, leadership, expertise, contribute, grow"},
+  {icon:"✍️",text:"Answer টা লিখে রাখো"}
+]},
+{d:41,title:"Web development trends article",phase:2,tasks:[
+  {icon:"💻",text:"Web development trends নিয়ে ১টা article পড়ো"},
+  {icon:"📝",text:"Article থেকে ১০টা নতুন word বের করো"},
+  {icon:"✍️",text:"৫টা word দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Article এর একটা paragraph read aloud করো"}
+]},
+{d:42,title:"Week 6 Review — 2 min record",phase:2,tasks:[
+  {icon:"🎙️",text:"২ মিনিট record করো: 'My 6 week English journey'"},
+  {icon:"🔄",text:"সব words revise করো"},
+  {icon:"📝",text:"তোমার growth সম্পর্কে ১০ sentence লেখো"},
+  {icon:"🔊",text:"লেখাটা read aloud করো"}
+]},
+{d:43,title:"'Bug fixing process' — 2 min",phase:2,tasks:[
+  {icon:"💻",text:"'What do you do when you get a bug?' — ২ মিনিট explain করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: investigate, trace, isolate, resolve, test"},
+  {icon:"✍️",text:"Bug process টা লিখে রাখো"}
+]},
+{d:44,title:"Phrasal verbs — set up, figure out, look into",phase:2,tasks:[
+  {icon:"📚",text:"৫টা phrasal verb: set up, figure out, look into, run into, push out"},
+  {icon:"✍️",text:"প্রতিটা phrasal verb দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:45,title:"Next.js docs — read aloud and summarize",phase:2,tasks:[
+  {icon:"💻",text:"Next.js documentation এর ১টা section read aloud করো"},
+  {icon:"✍️",text:"৫ sentence এ summarize করো"},
+  {icon:"🗣️",text:"Summary টা বলো এবং record করো"},
+  {icon:"📝",text:"Docs থেকে ৫টা নতুন technical word"}
+]},
+{d:46,title:"'Why hire you?' — 2 min strong answer",phase:2,tasks:[
+  {icon:"🗣️",text:"'Why should we hire you?' — ২ মিনিট strong answer দাও"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: value, contribution, skilled, reliable, committed"},
+  {icon:"✍️",text:"Answer টা লিখে polish করো"}
+]},
+{d:47,title:"English tech talk — 5 sentence summary",phase:2,tasks:[
+  {icon:"📺",text:"YouTube এ ১টা English tech talk দেখো"},
+  {icon:"✍️",text:"৫টা জিনিস লেখো যা শিখেছো"},
+  {icon:"🗣️",text:"Talk সম্পর্কে ১ মিনিট বলো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:48,title:"Professional email words",phase:2,tasks:[
+  {icon:"📚",text:"৫টা email word: regarding, attached, kindly, appreciate, request"},
+  {icon:"✍️",text:"প্রতিটা word use করে email phrases বানাও"},
+  {icon:"📝",text:"একটা short professional email draft করো"},
+  {icon:"🔊",text:"Email read aloud করো"}
+]},
+{d:49,title:"Write professional cover letter email",phase:2,tasks:[
+  {icon:"✍️",text:"Junior Frontend Developer role এর জন্য ১টা cover letter email লেখো"},
+  {icon:"🔊",text:"Email read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"📝",text:"Improve করো এবং polish করো"}
+]},
+{d:50,title:"Phase 2 Final — 3 min self presentation",phase:2,tasks:[
+  {icon:"🗣️",text:"৩ মিনিট speak করো: তুমি কে, তোমার skills কী, তোমার goal কী"},
+  {icon:"🎙️",text:"Record করো — Phase 2 এর final memory!"},
+  {icon:"🎉",text:"Day 25 recording এর সাথে compare করো"},
+  {icon:"📝",text:"Phase 2 তে কী শিখলে লেখো"}
+]},
+{d:51,title:"Next.js docs — explain in own words",phase:3,tasks:[
+  {icon:"💻",text:"Next.js docs এর ১টা page পড়ো"},
+  {icon:"🗣️",text:"নিজের ভাষায় explain করো — ২ মিনিট"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা technical word শেখো"}
+]},
+{d:52,title:"'What is REST API?' — 3 min",phase:3,tasks:[
+  {icon:"💻",text:"'What is REST API and how does it work?' — ৩ মিনিট explain করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: endpoint, request, response, method, status code"},
+  {icon:"✍️",text:"Explanation টা লিখে রাখো"}
+]},
+{d:53,title:"Technical vocabulary — auth, middleware, schema",phase:3,tasks:[
+  {icon:"📚",text:"৫টা tech word: authentication, middleware, endpoint, payload, schema"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে technical sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:54,title:"English tech talk — no subtitles",phase:3,tasks:[
+  {icon:"📺",text:"YouTube এ ১টা English tech video দেখো — NO subtitles"},
+  {icon:"✍️",text:"যা বুঝেছো তা ৫ sentence এ লেখো"},
+  {icon:"🗣️",text:"Video সম্পর্কে ২ মিনিট বলো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:55,title:"LinkedIn post in English",phase:3,tasks:[
+  {icon:"💼",text:"LinkedIn এ এই সপ্তাহে শেখা কিছু নিয়ে English এ post লেখো"},
+  {icon:"📝",text:"Post টা ৫-৭ sentence হওয়া উচিত"},
+  {icon:"🔊",text:"Post read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:56,title:"'Challenge you faced' — storytelling",phase:3,tasks:[
+  {icon:"🗣️",text:"'Tell me about a challenge you faced' — ৩ মিনিট বলো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: obstacle, overcome, persist, solution, lesson"},
+  {icon:"✍️",text:"Story টা STAR format এ লেখো (Situation, Task, Action, Result)"}
+]},
+{d:57,title:"Week 8 Review — find your mistakes",phase:3,tasks:[
+  {icon:"🎙️",text:"৩ মিনিট record করো এবং শোনো — mistake গুলো note করো"},
+  {icon:"✍️",text:"Mistake গুলো লেখো এবং correct version লেখো"},
+  {icon:"🔄",text:"সব words revise করো"},
+  {icon:"📝",text:"Week 8 progress লেখো"}
+]},
+{d:58,title:"MongoDB docs — 5 sentence summary",phase:3,tasks:[
+  {icon:"💻",text:"MongoDB documentation এর ১টা section পড়ো"},
+  {icon:"✍️",text:"৫ sentence এ summarize করো"},
+  {icon:"🗣️",text:"Summary টা বলো এবং record করো"},
+  {icon:"📝",text:"Docs থেকে ৫টা technical word"}
+]},
+{d:59,title:"'SQL vs NoSQL' — 3 min comparison",phase:3,tasks:[
+  {icon:"💻",text:"'SQL vs NoSQL এর পার্থক্য কী?' — ৩ মিনিট explain করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: relational, document, scalable, flexible, structured"},
+  {icon:"✍️",text:"Comparison লিখে রাখো"}
+]},
+{d:60,title:"Interview phrases — I strongly believe, in my experience",phase:3,tasks:[
+  {icon:"📚",text:"৫টা phrase: I strongly believe, In my experience, To elaborate, That is to say, Moving forward"},
+  {icon:"✍️",text:"প্রতিটা phrase দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:61,title:"GitHub README in English",phase:3,tasks:[
+  {icon:"💻",text:"তোমার একটা project এর GitHub README English এ লেখো"},
+  {icon:"📝",text:"Features, tech stack, installation steps include করো"},
+  {icon:"🔊",text:"README read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:62,title:"'Your strengths' — 3 min",phase:3,tasks:[
+  {icon:"🗣️",text:"'What are your strengths as a developer?' — ৩ মিনিট answer দাও"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: strength, analytical, creative, problem-solver, quick learner"},
+  {icon:"✍️",text:"Answer টা লিখে রাখো"}
+]},
+{d:63,title:"React/Next.js article — 10 new words",phase:3,tasks:[
+  {icon:"💻",text:"React বা Next.js সম্পর্কে ১টা English article পড়ো"},
+  {icon:"📝",text:"Article থেকে ১০টা নতুন word বের করো"},
+  {icon:"✍️",text:"৫টা word দিয়ে sentence বানাও"},
+  {icon:"🔊",text:"Article এর ১টা paragraph read aloud করো"}
+]},
+{d:64,title:"'How authentication works' — 3 min",phase:3,tasks:[
+  {icon:"💻",text:"'Explain how authentication works in your project' — ৩ মিনিট"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: JWT, session, token, verify, secure"},
+  {icon:"✍️",text:"Authentication flow লিখে রাখো"}
+]},
+{d:65,title:"Week 9 Review — Professional bio 150 words",phase:3,tasks:[
+  {icon:"✍️",text:"নিজের professional bio লেখো — ১৫০ words"},
+  {icon:"🔊",text:"Bio read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"📝",text:"Week 9 progress review করো"}
+]},
+{d:66,title:"Coding tutorial — repeat sentences",phase:3,tasks:[
+  {icon:"📺",text:"১টা English coding tutorial দেখো"},
+  {icon:"🔊",text:"Presenter এর sentence গুলো pause করে repeat করো"},
+  {icon:"🎙️",text:"নিজে same topic explain করো এবং record করো"},
+  {icon:"📝",text:"৫টা নতুন word from tutorial"}
+]},
+{d:67,title:"'How do you handle deadlines?' — 3 min",phase:3,tasks:[
+  {icon:"🗣️",text:"'How do you handle deadlines?' — ৩ মিনিট answer দাও"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: prioritize, manage, communicate, deliver, plan"},
+  {icon:"✍️",text:"Answer STAR format এ লিখে রাখো"}
+]},
+{d:68,title:"Soft skills vocabulary",phase:3,tasks:[
+  {icon:"📚",text:"৫টা soft skill word: collaborative, proactive, adaptable, reliable, detail-oriented"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে sentence বানাও — নিজের context এ"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:69,title:"JavaScript performance article",phase:3,tasks:[
+  {icon:"💻",text:"JavaScript performance সম্পর্কে ১টা article পড়ো"},
+  {icon:"✍️",text:"৫ sentence এ summarize করো"},
+  {icon:"🗣️",text:"Summary বলো এবং record করো"},
+  {icon:"📝",text:"Article থেকে ৫টা technical word"}
+]},
+{d:70,title:"'First 30 days at new job' — 3 min",phase:3,tasks:[
+  {icon:"🗣️",text:"'What would you do in your first 30 days?' — ৩ মিনিট answer দাও"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: onboard, adapt, understand, contribute, learn"},
+  {icon:"✍️",text:"Answer টা লিখে রাখো"}
+]},
+{d:71,title:"Cover letter paragraph",phase:3,tasks:[
+  {icon:"✍️",text:"Junior Frontend Developer role এর জন্য cover letter paragraph লেখো"},
+  {icon:"🔊",text:"Read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"📝",text:"Improve করো এবং polish করো"}
+]},
+{d:72,title:"Syntax FM — 5 sentence summary",phase:3,tasks:[
+  {icon:"🎧",text:"Syntax FM এর ১টা episode শোনো"},
+  {icon:"✍️",text:"৫টা জিনিস লেখো যা বুঝেছো"},
+  {icon:"🗣️",text:"Episode সম্পর্কে ২ মিনিট বলো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:73,title:"Mock interview with Claude — English only",phase:3,tasks:[
+  {icon:"💬",text:"Claude এর সাথে ১৫ মিনিট mock interview করো — শুধু English এ"},
+  {icon:"🎙️",text:"Conversation record করো"},
+  {icon:"📝",text:"Mistake গুলো note করো এবং correct করো"},
+  {icon:"📚",text:"৫টা নতুন interview phrase শেখো"}
+]},
+{d:74,title:"Project description words — scalable, optimized",phase:3,tasks:[
+  {icon:"📚",text:"৫টা project word: scalable, optimized, responsive, efficient, maintainable"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে project description sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:75,title:"Phase 3 Final — 5 min project presentation",phase:3,tasks:[
+  {icon:"🗣️",text:"তোমার একটা project English এ ৫ মিনিট explain করো"},
+  {icon:"🎙️",text:"Record করো — Phase 3 এর final memory!"},
+  {icon:"🎉",text:"Day 50 recording এর সাথে compare করো"},
+  {icon:"📝",text:"Phase 3 তে কী শিখলে লেখো"}
+]},
+{d:76,title:"Full mock interview — record everything",phase:4,tasks:[
+  {icon:"🗣️",text:"Full mock interview করো — সব common question answer করো"},
+  {icon:"🎙️",text:"সব record করো এবং mistake note করো"},
+  {icon:"📝",text:"Top 5 mistake লেখো এবং correct version লেখো"},
+  {icon:"🔄",text:"Weak areas practice করো"}
+]},
+{d:77,title:"Job application email in English",phase:4,tasks:[
+  {icon:"✍️",text:"Remote job এর জন্য complete application email লেখো"},
+  {icon:"🔊",text:"Email read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"📝",text:"Improve করো এবং save করো template হিসেবে"}
+]},
+{d:78,title:"Freelance vocabulary — milestone, deliverable",phase:4,tasks:[
+  {icon:"📚",text:"৫টা freelance word: milestone, deliverable, revision, scope, invoice"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে professional sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:79,title:"'Walk through your portfolio' — 5 min",phase:4,tasks:[
+  {icon:"🗣️",text:"তোমার portfolio walkthrough করো — ৫ মিনিট"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: showcase, demonstrate, highlight, feature, accomplish"},
+  {icon:"✍️",text:"Walkthrough script লিখে রাখো"}
+]},
+{d:80,title:"Remote work communication article",phase:4,tasks:[
+  {icon:"📰",text:"Remote work communication নিয়ে ১টা article পড়ো"},
+  {icon:"✍️",text:"৩টা tip apply করো — এখনই"},
+  {icon:"📝",text:"Article থেকে ১০টা নতুন word"},
+  {icon:"🔊",text:"Article read aloud করো"}
+]},
+{d:81,title:"Week 11 Review — 200 word reflection",phase:4,tasks:[
+  {icon:"✍️",text:"তোমার English journey সম্পর্কে ২০০ word reflection লেখো"},
+  {icon:"🔊",text:"লেখাটা read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"📝",text:"Week 11 progress review করো"}
+]},
+{d:82,title:"Explain your MERN project — 5 min",phase:4,tasks:[
+  {icon:"💻",text:"তোমার IdeaVault/SunCart/KeenKeeper project English এ explain করো"},
+  {icon:"🎙️",text:"৫ মিনিট record করো এবং শোনো"},
+  {icon:"📝",text:"Tech stack, features, challenges — সব cover করো"},
+  {icon:"✍️",text:"Explanation script লিখে রাখো"}
+]},
+{d:83,title:"LinkedIn summary in English",phase:4,tasks:[
+  {icon:"💼",text:"Professional LinkedIn summary English এ লেখো"},
+  {icon:"📝",text:"Skills, experience, goal — সব include করো"},
+  {icon:"🔊",text:"Read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:84,title:"Negotiation vocabulary",phase:4,tasks:[
+  {icon:"📚",text:"৫টা negotiation word: offer, negotiate, rate, terms, agreement"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে professional sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:85,title:"'What makes a good developer?' — 5 min",phase:4,tasks:[
+  {icon:"🗣️",text:"'What makes a good developer?' — ৫ মিনিট speak করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: problem-solver, communicator, learner, team player, quality"},
+  {icon:"✍️",text:"Answer টা লিখে রাখো"}
+]},
+{d:86,title:"Mock client call in English",phase:4,tasks:[
+  {icon:"📞",text:"Mock client call practice করো — তোমার services explain করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: requirement, timeline, budget, deliverable, revision"},
+  {icon:"✍️",text:"Client communication script লিখে রাখো"}
+]},
+{d:87,title:"Software best practices article + opinion",phase:4,tasks:[
+  {icon:"📰",text:"Software development best practices নিয়ে ১টা article পড়ো"},
+  {icon:"✍️",text:"তোমার opinion ৫ sentence এ লেখো"},
+  {icon:"🗣️",text:"Opinion বলো এবং record করো"},
+  {icon:"📝",text:"Article থেকে ৫টা technical word"}
+]},
+{d:88,title:"Week 12 Review — compare with Day 1!",phase:4,tasks:[
+  {icon:"🎙️",text:"Record করো: 'My 12 week English journey'"},
+  {icon:"🔥",text:"Day 1 recording এর সাথে compare করো — growth দেখো!"},
+  {icon:"📝",text:"তোমার top 10 improvement লেখো"},
+  {icon:"🎉",text:"নিজেকে celebrate করো!"}
+]},
+{d:89,title:"Fiverr gig description in English",phase:4,tasks:[
+  {icon:"💼",text:"তোমার web development service এর Fiverr gig description লেখো"},
+  {icon:"📝",text:"Title, description, packages — সব English এ"},
+  {icon:"🔊",text:"Read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:90,title:"5 tough interview questions back to back",phase:4,tasks:[
+  {icon:"🗣️",text:"৫টা tough interview question answer করো back to back — stop করো না"},
+  {icon:"🎙️",text:"সব record করো"},
+  {icon:"📝",text:"Weak points note করো"},
+  {icon:"🔄",text:"Weak answers আবার practice করো"}
+]},
+{d:91,title:"Feedback vocabulary",phase:4,tasks:[
+  {icon:"📚",text:"৫টা feedback word: constructive, improvement, iteration, refine, evaluate"},
+  {icon:"✍️",text:"প্রতিটা word দিয়ে professional sentence বানাও"},
+  {icon:"🔊",text:"Sentence গুলো read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:92,title:"'Development process start to finish' — 5 min",phase:4,tasks:[
+  {icon:"💻",text:"'What is your development process from start to finish?' — ৫ মিনিট"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: planning, design, develop, test, deploy"},
+  {icon:"✍️",text:"Process টা step by step লিখে রাখো"}
+]},
+{d:93,title:"Thank-you email after interview",phase:4,tasks:[
+  {icon:"✍️",text:"Job interview এর পরে thank-you email লেখো"},
+  {icon:"🔊",text:"Email read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"📝",text:"Template হিসেবে save করো"}
+]},
+{d:94,title:"Dev conference talk — 5 learnings",phase:4,tasks:[
+  {icon:"📺",text:"React Conf বা Next.js Conf এর ১টা talk দেখো"},
+  {icon:"✍️",text:"৫টা জিনিস লেখো যা শিখেছো"},
+  {icon:"🗣️",text:"Talk সম্পর্কে ৩ মিনিট বলো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:95,title:"30 minute full mock interview",phase:4,tasks:[
+  {icon:"🗣️",text:"৩০ মিনিট full mock interview করো — stop করো না"},
+  {icon:"🎙️",text:"সব record করো"},
+  {icon:"📝",text:"Mistake গুলো note করো"},
+  {icon:"🔄",text:"Weak areas আবার practice করো"}
+]},
+{d:96,title:"English blog post — 200 words",phase:4,tasks:[
+  {icon:"✍️",text:"তোমার build করা কিছু নিয়ে ২০০ word English blog post লেখো"},
+  {icon:"🔊",text:"Read aloud করো"},
+  {icon:"🎙️",text:"Record করো"},
+  {icon:"💻",text:"Dev.to বা LinkedIn এ publish করার কথা ভাবো"}
+]},
+{d:97,title:"'Career goals 3 years' — 5 min",phase:4,tasks:[
+  {icon:"🗣️",text:"'Where do you want to be in 3 years?' — ৫ মিনিট speak করো"},
+  {icon:"🎙️",text:"Record করো এবং শোনো"},
+  {icon:"📝",text:"৫টা word: milestone, achieve, senior, expertise, impact"},
+  {icon:"✍️",text:"৩ year plan লিখে রাখো"}
+]},
+{d:98,title:"Top 10 English lessons learned",phase:4,tasks:[
+  {icon:"📝",text:"তোমার top 10 English lesson লেখো"},
+  {icon:"🔄",text:"100 দিনের সব words revise করো"},
+  {icon:"🔊",text:"Lessons read aloud করো"},
+  {icon:"🎙️",text:"Record করো"}
+]},
+{d:99,title:"Final Presentation — 5 minute video",phase:4,tasks:[
+  {icon:"🎙️",text:"৫ মিনিটের final presentation record করো"},
+  {icon:"📝",text:"Introduce yourself, skills, projects, goals — সব cover করো"},
+  {icon:"🎬",text:"Best recording টা save করো"},
+  {icon:"🔥",text:"Day 1 recording এর সাথে compare করো — অবিশ্বাস্য change দেখবে!"}
+]},
+{d:100,title:"CELEBRATION — Letter to Day 1 Rasel 🎉",phase:4,tasks:[
+  {icon:"🎉",text:"Day 1 এর Rasel কে একটা letter লেখো — English এ"},
+  {icon:"🔥",text:"Day 1 recording এর সাথে Day 99 recording compare করো"},
+  {icon:"💪",text:"তুমি 100 days complete করেছো — নিজেকে celebrate করো!"},
+  {icon:"🚀",text:"Next goal set করো — তুমি এখন fluent English speaker!"}
+]}
+];
+
+// ════════════════════════════════════
+// STATE
+// ════════════════════════════════════
+const KEY = 'rasel_eng_v3';
+let viewDay = 1;
+
+function getState(){
+  try{ return JSON.parse(localStorage.getItem(KEY))||{completed:[],tasksDone:{},startDate:null}; }
+  catch{ return {completed:[],tasksDone:{},startDate:null}; }
+}
+function saveState(s){ localStorage.setItem(KEY,JSON.stringify(s)); }
+
+// ════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════
+function getPhaseColor(p){
+  return p===1?'#c8ff00':p===2?'#ff6b35':p===3?'#4fc3f7':'#69ff47';
+}
+function getPhaseName(p){
+  return p===1?'Phase 1 · Foundation':p===2?'Phase 2 · Building Up':p===3?'Phase 3 · Fluency Push':'Phase 4 · Confidence';
+}
+
+function calcStreak(completed){
+  if(!completed.length) return 0;
+  const sorted=[...completed].sort((a,b)=>a-b);
+  let streak=0, max=Math.max(...sorted);
+  for(let i=max;i>=1;i--){
+    if(sorted.includes(i)) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function getCurrentDay(){
+  const s=getState();
+  if(!s.startDate) return 1;
+  const start=new Date(s.startDate);
+  const now=new Date();
+  const diff=Math.floor((now-start)/(1000*60*60*24))+1;
+  return Math.max(1,Math.min(100,diff));
+}
+
+// ════════════════════════════════════
+// TODAY SECTION
+// ════════════════════════════════════
+function renderToday(){
+  const s=getState();
+  const day=getCurrentDay();
+  const data=DAYS[day-1];
+  const col=getPhaseColor(data.phase);
+
+  document.getElementById('todayDayNum').textContent='DAY '+day;
+  document.getElementById('todayTitle').textContent=data.title;
+  document.getElementById('todayPhaseBadge').textContent=getPhaseName(data.phase);
+  document.getElementById('todayPhaseBadge').style.color=col;
+  document.getElementById('todayPhaseBadge').style.borderColor=col+'44';
+  document.getElementById('todayPhaseBadge').style.background=col+'11';
+
+  const grid=document.getElementById('todayTasksGrid');
+  const doneTasks=s.tasksDone[day]||[];
+  grid.innerHTML='';
+  data.tasks.forEach((t,i)=>{
+    const done=doneTasks.includes(i);
+    const div=document.createElement('div');
+    div.className='today-task'+(done?' done':'');
+    div.innerHTML=`<div class="task-check">${done?'✓':''}</div><span class="task-icon">${t.icon}</span><span class="task-text">${t.text}</span>`;
+    div.onclick=()=>toggleTask(day,i);
+    grid.appendChild(div);
+  });
+  updateStats();
+}
+
+function toggleTask(day,taskIdx){
+  const s=getState();
+  if(!s.tasksDone[day]) s.tasksDone[day]=[];
+  const arr=s.tasksDone[day];
+  const i=arr.indexOf(taskIdx);
+  if(i===-1) arr.push(taskIdx); else arr.splice(i,1);
+  const data=DAYS[day-1];
+  if(arr.length>=data.tasks.length && !s.completed.includes(day)){
+    s.completed.push(day);
+  }
+  saveState(s);
+  renderToday();
+  buildDayGrid();
+}
+
+function completeToday(){
+  const s=getState();
+  const day=getCurrentDay();
+  if(!s.completed.includes(day)) s.completed.push(day);
+  const data=DAYS[day-1];
+  s.tasksDone[day]=data.tasks.map((_,i)=>i);
+  saveState(s);
+  renderToday();
+  buildDayGrid();
+}
+
+function updateStats(){
+  const s=getState();
+  const done=s.completed.length;
+  const streak=calcStreak(s.completed);
+  const pct=done;
+  document.getElementById('statDone').textContent=done;
+  document.getElementById('statStreak').textContent=streak;
+  document.getElementById('statLeft').textContent=100-done;
+  document.getElementById('statPct').textContent=pct+'%';
+  document.getElementById('mainPct').textContent=pct+'%';
+  document.getElementById('mainFill').style.width=pct+'%';
+  document.getElementById('sideStreak').textContent=streak;
+}
+
+function buildDayGrid(){
+  const grid=document.getElementById('dayGrid');
+  if(!grid) return;
+  const s=getState();
+  const today=getCurrentDay();
+  grid.innerHTML='';
+  DAYS.forEach(d=>{
+    const cell=document.createElement('div');
+    cell.className='day-cell';
+    cell.dataset.phase=d.phase;
+    cell.innerHTML=`<span>${d.d}</span>`;
+    if(s.completed.includes(d.d)) cell.classList.add('completed');
+    if(d.d===today) cell.classList.add('active-day');
+    cell.onclick=()=>{ viewDay=d.d; showSection('browse'); renderViewedDay(); };
+    grid.appendChild(cell);
+  });
+}
+
+function renderViewedDay(){
+  const data=DAYS[viewDay-1];
+  const col=getPhaseColor(data.phase);
+  const s=getState();
+  document.getElementById('viewDayNum').textContent='Day '+viewDay;
+  const card=document.getElementById('viewedDayCard');
+  const done=s.completed.includes(data.d);
+  card.innerHTML=`
+    <div class="vd-day" style="color:${col}">${getPhaseName(data.phase)} · Day ${data.d}${done?' ✓':''}</div>
+    <div class="vd-title">${data.title}</div>
+    <div class="vd-tasks">
+      ${data.tasks.map(t=>`<div class="vd-task"><span class="vd-icon">${t.icon}</span>${t.text}</div>`).join('')}
+    </div>
+  `;
+}
+
+function changeViewDay(delta){
+  viewDay=Math.max(1,Math.min(100,viewDay+delta));
+  renderViewedDay();
+}
+
+function renderPhases(){
+  const s=getState();
+  const grid=document.getElementById('phasesGrid');
+  const phases=[
+    {num:1,name:'Foundation',range:'Day 1–25',cls:'ph1',color:'#c8ff00'},
+    {num:2,name:'Building Up',range:'Day 26–50',cls:'ph2',color:'#ff6b35'},
+    {num:3,name:'Fluency Push',range:'Day 51–75',cls:'ph3',color:'#4fc3f7'},
+    {num:4,name:'Confidence',range:'Day 76–100',cls:'ph4',color:'#69ff47'},
+  ];
+  const tasks=[
+    ['BBC Learning English article পড়ো','৫টা নতুন word শেখো','আজকের দিন ৫ sentence লেখো','আয়নার সামনে introduction practice','নিজের voice record করো'],
+    ['Dev.to medium article পড়ো','Read aloud করো','১ মিনিট কথা বলো','English subtitles দিয়ে video দেখো','Claude এর সাথে English এ chat করো'],
+    ['Technical docs পড়ো','৫ মিনিট speak করো','LinkedIn post লেখো','Podcast শোনো','Project English এ explain করো'],
+    ['Mock interview করো','GitHub README লেখো','Project video record করো','Fiverr gig description লেখো','Client English এ communicate করো']
+  ];
+  grid.innerHTML=phases.map((p,i)=>{
+    const phDays=DAYS.filter(d=>d.phase===p.num);
+    const done=phDays.filter(d=>s.completed.includes(d.d)).length;
+    const pct=Math.round((done/25)*100);
+    return `<div class="phase-ov ${p.cls}">
+      <div class="phase-ov-num">PHASE ${String(p.num).padStart(2,'0')}</div>
+      <div class="phase-ov-title">${p.name}</div>
+      <div class="phase-ov-range">${p.range} · ${done}/25 days</div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px">
+        ${tasks[i].map(t=>`<div style="font-size:12px;color:#9898b8;display:flex;gap:6px;align-items:flex-start"><span style="color:${p.color};flex-shrink:0">›</span>${t}</div>`).join('')}
+      </div>
+      <div class="phase-ov-bar"><div class="phase-ov-fill" style="width:${pct}%"></div></div>
+      <div class="phase-ov-pct">${pct}% complete</div>
+    </div>`;
+  }).join('');
+}
+
+function setStartDate(){
+  const val=document.getElementById('startDate').value;
+  if(!val) return;
+  const s=getState();
+  s.startDate=val;
+  saveState(s);
+  const day=getCurrentDay();
+  document.getElementById('startInfo').textContent=`✅ আজকে Day ${day} — challenge চলছে!`;
+  renderToday();
+  buildDayGrid();
+}
+
+function showSection(name){
+  ['today','browse','grid','phases','routine'].forEach(s=>{
+    document.getElementById('section-'+s).style.display=(s===name)?'':'none';
+  });
+  document.querySelectorAll('.nav-item').forEach((el,i)=>{
+    const map=['today','browse','grid','phases','routine'];
+    el.classList.toggle('active',map[i]===name);
+  });
+  if(name==='browse') renderViewedDay();
+  if(name==='grid') buildDayGrid();
+  if(name==='phases') renderPhases();
+  if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function resetAll(){
+  if(confirm('সব progress reset করবে? এটা undo হবে না।')){
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+}
+
+(function init(){
+  const s=getState();
+  if(s.startDate){
+    document.getElementById('startDate').value=s.startDate;
+    const day=getCurrentDay();
+    document.getElementById('startInfo').textContent=`✅ আজকে Day ${day} — challenge চলছে!`;
+  }
+  renderToday();
+  buildDayGrid();
+  viewDay=getCurrentDay();
+})();
+</script>
+</body>
+</html>
